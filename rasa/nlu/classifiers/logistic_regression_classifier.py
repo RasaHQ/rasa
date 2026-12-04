@@ -183,8 +183,8 @@ class LogisticRegressionClassifier(IntentClassifier, GraphComponent):
 
                 if unknown_types:
                     logger.debug(
-                        f"Untrusted types ({unknown_types}) found when "
-                        f"loading {classifier_file}!",
+                        f"Failed to load {cls.__name__} found when "
+                        f"Resource '{resource.name}' doesn't exist.",
                     )
                     raise ValueError()
 

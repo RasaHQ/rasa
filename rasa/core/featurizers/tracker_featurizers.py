@@ -173,7 +173,8 @@ class TrackerFeaturizer:
         """Converts actions to label ids for each tracker.
 
         Args:
-            trackers_as_actions: A list of tracker labels.
+            trackers_as_actions: Action labels extracted from the trackers.
+            domain: Domain used to resolve the action labels to their identifiers.
 
         Returns:
             Label IDs for each tracker
@@ -701,10 +702,20 @@ class FullDialogueTrackerFeaturizer(TrackerFeaturizer):
         return trackers_as_states
 
     def to_dict(self) -> Dict[str, Any]:
+        """Serialize this intent featurizer using the inherited schema."""
         return super().to_dict()
 
     @classmethod
     def create_from_dict(cls, data: Dict[str, Any]) -> "FullDialogueTrackerFeaturizer":
+        """Create an intent max-history featurizer from serialized configuration.
+
+        Args:
+            data: Dictionary containing `state_featurizer`, `max_history`,
+                and `remove_duplicates`.
+
+        Returns:
+            A reconstructed intent max-history tracker featurizer.
+        """
         state_featurizer = SingleStateFeaturizer.create_from_dict(
             data["state_featurizer"]
         )
@@ -820,14 +831,12 @@ class MaxHistoryTrackerFeaturizer(TrackerFeaturizer):
             disable=rasa.shared.utils.io.is_logging_disabled(),
         )
         for tracker in pbar:
-
             for states, label, entities in self._extract_examples(
                 tracker,
                 domain,
                 omit_unset_slots=omit_unset_slots,
                 ignore_action_unlikely_intent=ignore_action_unlikely_intent,
             ):
-
                 if self.remove_duplicates:
                     hashed = self._hash_example(states, label)
                     if hashed in hashed_examples:
@@ -856,7 +865,7 @@ class MaxHistoryTrackerFeaturizer(TrackerFeaturizer):
         """Creates an iterator over training examples from a tracker.
 
         Args:
-            trackers: The tracker from which to extract training examples.
+            tracker: The tracker from which to extract training examples.
             domain: The domain of the training data.
             omit_unset_slots: If `True` do not include the initial values of slots.
             ignore_action_unlikely_intent: Whether to remove `action_unlikely_intent`
@@ -883,7 +892,6 @@ class MaxHistoryTrackerFeaturizer(TrackerFeaturizer):
                 entity_data = self._entity_data(event)
 
             elif isinstance(event, ActionExecuted):
-
                 label_index += 1
 
                 # use only actions which can be predicted at a stories start
@@ -955,6 +963,12 @@ class MaxHistoryTrackerFeaturizer(TrackerFeaturizer):
         return trackers_as_states
 
     def to_dict(self) -> Dict[str, Any]:
+        """Serialize the common tracker featurizer configuration.
+
+        Returns:
+            A dictionary with the registered featurizer `type` and the
+            serialized `state_featurizer`, or None when it is not configured.
+        """
         data = super().to_dict()
         data.update(
             {
@@ -1077,14 +1091,12 @@ class IntentMaxHistoryTrackerFeaturizer(MaxHistoryTrackerFeaturizer):
             disable=rasa.shared.utils.io.is_logging_disabled(),
         )
         for tracker in pbar:
-
             for states, label, entities in self._extract_examples(
                 tracker,
                 domain,
                 omit_unset_slots=omit_unset_slots,
                 ignore_action_unlikely_intent=ignore_action_unlikely_intent,
             ):
-
                 if self.remove_duplicates:
                     hashed = self._hash_example(states, label)
                     if hashed in hashed_examples:
@@ -1150,12 +1162,10 @@ class IntentMaxHistoryTrackerFeaturizer(MaxHistoryTrackerFeaturizer):
 
         label_index = 0
         for event in events:
-
             if isinstance(event, ActionExecuted):
                 label_index += 1
 
             elif isinstance(event, UserUttered):
-
                 sliced_states = self.slice_state_history(
                     tracker_states[:label_index], self.max_history
                 )
@@ -1252,12 +1262,21 @@ class IntentMaxHistoryTrackerFeaturizer(MaxHistoryTrackerFeaturizer):
         return trackers_as_states
 
     def to_dict(self) -> Dict[str, Any]:
+        """Serialize this featurizer using the base-class schema."""
         return super().to_dict()
 
     @classmethod
     def create_from_dict(
         cls, data: Dict[str, Any]
     ) -> "IntentMaxHistoryTrackerFeaturizer":
+        """Create a full-dialogue featurizer from serialized configuration.
+
+        Args:
+            data: Dictionary containing the serialized `state_featurizer`.
+
+        Returns:
+            A reconstructed full-dialogue tracker featurizer.
+        """
         state_featurizer = SingleStateFeaturizer.create_from_dict(
             data["state_featurizer"]
         )
