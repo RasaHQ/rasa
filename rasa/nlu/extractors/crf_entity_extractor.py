@@ -45,6 +45,8 @@ CONFIG_FEATURES = "features"
 
 
 class CRFToken:
+    """Represent one token and its features and entity annotations."""
+
     def __init__(
         self,
         text: Text,
@@ -55,6 +57,17 @@ class CRFToken:
         entity_role_tag: Text,
         entity_group_tag: Text,
     ):
+        """Initialize a token with its lexical, syntactic, and entity data.
+
+        Args:
+            text: Token text.
+            pos_tag: Part-of-speech tag assigned to the token.
+            pattern: Pattern information associated with the token.
+            dense_features: Dense numeric features for the token.
+            entity_tag: Entity label assigned to the token.
+            entity_role_tag: Entity role label assigned to the token.
+            entity_group_tag: Entity group label assigned to the token.
+        """
         self.text = text
         self.pos_tag = pos_tag
         self.pattern = pattern
@@ -64,6 +77,15 @@ class CRFToken:
         self.entity_group_tag = entity_group_tag
 
     def to_dict(self) -> Dict[str, Any]:
+        """Serialize the token into the dictionary persisted as JSON.
+
+        The dictionary contains the token text, POS tag, pattern, dense
+        features, entity tag, entity role tag, and entity group tag. Dense
+        features are represented as strings in the serialized dictionary.
+
+        Returns:
+            A dictionary containing the serialized token fields.
+        """
         return {
             "text": self.text,
             "pos_tag": self.pos_tag,
@@ -76,6 +98,16 @@ class CRFToken:
 
     @classmethod
     def create_from_dict(cls, data: Dict[str, Any]) -> "CRFToken":
+        """Reconstruct a token from its serialized dictionary.
+
+        Args:
+            data: Dictionary containing the fields emitted by `to_dict()`.
+                Values in `dense_features` are converted back to floats and
+                stored in a NumPy array.
+
+        Returns:
+            A reconstructed `CRFToken` instance.
+        """
         return cls(
             data["text"],
             data["pos_tag"],
@@ -127,9 +159,9 @@ class CRFEntityExtractor(GraphComponent, EntityExtractorMixin):
         CRFEntityExtractorOptions.SUFFIX1: lambda crf_token: crf_token.text[-1:],
         CRFEntityExtractorOptions.BIAS: lambda _: "bias",
         CRFEntityExtractorOptions.POS: lambda crf_token: crf_token.pos_tag,
-        CRFEntityExtractorOptions.POS2: lambda crf_token: crf_token.pos_tag[:2]
-        if crf_token.pos_tag is not None
-        else None,
+        CRFEntityExtractorOptions.POS2: lambda crf_token: (
+            crf_token.pos_tag[:2] if crf_token.pos_tag is not None else None
+        ),
         CRFEntityExtractorOptions.UPPER: lambda crf_token: crf_token.text.isupper(),
         CRFEntityExtractorOptions.DIGIT: lambda crf_token: crf_token.text.isdigit(),
         CRFEntityExtractorOptions.PATTERN: lambda crf_token: crf_token.pattern,
@@ -544,9 +576,9 @@ class CRFEntityExtractor(GraphComponent, EntityExtractorMixin):
                         # pattern or not
                         regex_patterns = cls.function_dict[feature](token)
                         for pattern_name, matched in regex_patterns.items():
-                            token_features[
-                                f"{prefix}:{feature}:{pattern_name}"
-                            ] = matched
+                            token_features[f"{prefix}:{feature}:{pattern_name}"] = (
+                                matched
+                            )
                     else:
                         value = cls.function_dict[feature](token)
                         token_features[f"{prefix}:{feature}"] = value

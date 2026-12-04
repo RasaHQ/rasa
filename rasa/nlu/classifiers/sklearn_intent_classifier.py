@@ -104,10 +104,14 @@ class SklearnIntentClassifier(GraphComponent, IntentClassifier):
         return self.le.fit_transform(labels)
 
     def transform_labels_num2str(self, y: np.ndarray) -> np.ndarray:
-        """Transforms a list of strings into numeric label representation.
+        """Convert numeric labels back to their string representation.
 
-        :param y: List of labels to convert to numeric representation"""
+        Args:
+            y: Numeric label values to convert back to strings.
 
+        Returns:
+            The corresponding string labels.
+        """
         return self.le.inverse_transform(y)
 
     def train(self, training_data: TrainingData) -> Resource:
