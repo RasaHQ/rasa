@@ -2,8 +2,11 @@
 
 <div align="center">
 
-[![Join the Agent Engineering Community](https://img.shields.io/badge/Community-Join%20the%20Discussion-blueviolet)](https://info.rasa.com/community?utm_source=github&utm_medium=website&utm_campaign=)
-[![Try Hello Rasa](https://img.shields.io/badge/Playground-Try%20Hello%20Rasa-ff69b4)](https://hello.rasa.ai/?utm_source=github&utm_medium=website&utm_campaign=)
+[![Build agents with the Rasa platform](https://img.shields.io/badge/Rasa_platform-Start_here-181210)](https://rasa.com/platform?utm_source=github&utm_medium=readme&utm_campaign=rasa-oss)
+[![Get a free Developer Edition license](https://img.shields.io/badge/Developer_Edition-Free_license-F2C6C2)](https://rasa.community/license/?utm_source=github&utm_medium=readme&utm_campaign=rasa-oss)
+[![Join our Discord](https://img.shields.io/badge/Discord-Join_us-5865F2?logo=discord&logoColor=white)](https://rasa.community/join/?utm_source=github&utm_medium=readme&utm_campaign=rasa-oss)
+[![r/rasa_agents on Reddit](https://img.shields.io/badge/Reddit-r%2Frasa__agents-FF4500?logo=reddit&logoColor=white)](https://www.reddit.com/r/rasa_agents/)
+[![Follow Rasa on LinkedIn](https://img.shields.io/badge/LinkedIn-Follow_Rasa-0A66C2?logo=linkedin&logoColor=white)](https://www.linkedin.com/company/rasa/)
 [![PyPI version](https://badge.fury.io/py/rasa.svg)](https://badge.fury.io/py/rasa)
 [![Supported Python Versions](https://img.shields.io/pypi/pyversions/rasa.svg)](https://pypi.python.org/pypi/rasa)
 [![Build Status](https://github.com/RasaHQ/rasa/workflows/Continuous%20Integration/badge.svg)](https://github.com/RasaHQ/rasa/actions)
@@ -16,55 +19,38 @@
 <div align="center">
   <h3>🚧 <b>Note: Maintenance Mode</b> 🚧</h3>
   <p>
-    Rasa Open Source is currently in maintenance mode. 
+    Rasa Open Source is in maintenance mode: it gets security and compatibility fixes, but no new features.
     <br />
-    The future of building AI agents with Rasa is <b>Hello Rasa</b> and <b>CALM</b>.
+    For new projects, build conversational AI agents with the <b><a href="https://rasa.com/platform?utm_source=github&utm_medium=readme&utm_campaign=rasa-oss">Rasa platform</a></b>. The Developer Edition is free.
   </p>
 </div>
 
 <hr />
 
-## 🚀 The Future of Rasa: Hello Rasa
+## 🚀 Building something new? Use the Rasa platform
 
-**Building reliable AI agents just got easier.**
+The Rasa platform is where teams build, test and run conversational AI agents for chat and voice, on infrastructure they choose.
 
-[**Hello Rasa**](https://hello.rasa.ai/?utm_source=github&utm_medium=website&utm_campaign=) is our new interactive playground for prototyping AI agents. It combines LLM fluency with the reliability of business logic using our **CALM** (Conversational AI with Language Models) engine.
+* **Skills in plain language:** describe what your agent should do. The orchestrator picks the right skill, calls your tools and keeps track of the conversation.
+* **Control where it counts:** require information, confirm an action, enforce a sequence or fix an exact response wherever your business needs it.
+* **Voice and chat:** You can run voice and chat separately, or combined. Reuse and adapt the same skills across channels.
+* **Built for the whole AI Product team:** engineers work in code and in their IDE of choice, while product, design and QA build new user journeys, review conversations, run simulations and evaluations in Rasa Studio, the low-code UI. Agents are versioned in git like the rest of your code.
 
-### Why switch to Hello Rasa?
-
-* **No setup required:** Open the playground, pick a template (Banking, Telecom, Support), and start building in your browser.
-* **No NLU training:** We have moved beyond intents. The LLM handles dialogue understanding while you define the business flows.
-* **Built-in copilot:** A specialized AI assistant helps you generate code, debug flows, and expand your agent instantly.
-* **Production ready:** Hello Rasa is not just a toy. Export your agent to the Rasa Platform when you are ready to scale.
-
-### Core concepts
-
-* **CALM:** Combines LLM flexibility with strict business logic. The LLM understands the user; the code enforces the rules.
-* **Flows:** Describe logical steps (e.g., collect money, transfer funds) rather than rigid dialogue trees.
-* **Inspector:** See real-time decision-making. No black boxes.
-
-👉 **[Start building for free at Hello Rasa](https://hello.rasa.ai/?utm_source=github&utm_medium=website&utm_campaign=)**
+👉 **[Get a free Developer Edition license](https://rasa.community/license/?utm_source=github&utm_medium=readme&utm_campaign=rasa-oss)** and **[follow the getting started guide](https://rasa.com/docs/mantle/getting-started)**.
 
 ---
 
-## 🧠 Join the Agent Engineering Community
+## 🧠 Come hang out with other agent builders
 
-We are building a home for people shipping real-world AI agents. 
+Got a weird edge case, a cool build, or a hot take on agent architecture? Bring it.
 
-Agent Engineering is evolving faster than any single framework. This is a vendor-neutral space to discuss architectures, memory, orchestration, and safety with builders across the industry.
+| | Where | Go there for |
+|---|---|---|
+| 💬 | **[Discord](https://rasa.community/join/?utm_source=github&utm_medium=readme&utm_campaign=rasa-oss)** | Live help, office hours with the Rasa team, and builders swapping notes in real time |
+| 🧵 | **[r/rasa_agents](https://www.reddit.com/r/rasa_agents/)** | Questions, show-and-tell, and threads you can search later |
+| 💼 | **[LinkedIn](https://www.linkedin.com/company/rasa/)** | Launches, events, and what's next for the platform |
 
-### What you get:
-* **Network:** Meet engineers building production agents
-* **Learn:** Discuss practical patterns, not just theory
-* **Access:** Direct influence on the Hello Rasa roadmap and early access to features
-
-| Channel | Purpose |
-| :--- | :--- |
-| **#agent-design** | Architectures, reasoning, memory, testing |
-| **#showcase** | Show your builds, demos, and repos |
-| **#ask-anything** | Debugging and workflow questions |
-
-👉 **[Join the Community](https://info.rasa.com/community?utm_source=github&utm_medium=website&utm_campaign=)**
+📚 You can also check out tutorials in the [Library](https://rasa.community/library/?utm_source=github&utm_medium=readme&utm_campaign=rasa-oss) and see what people are shipping in the [Showcase](https://rasa.community/showcase/?utm_source=github&utm_medium=readme&utm_campaign=rasa-oss).
 
 ---
 
@@ -73,7 +59,7 @@ Agent Engineering is evolving faster than any single framework. This is a vendor
 
 # Rasa Open Source (Legacy)
 
-> **Note:** The documentation and installation instructions below apply to the classic Rasa Open Source framework. For the latest CALM-based experience, see the [Hello Rasa](#-the-future-of-rasa-hello-rasa) section above.
+> **Note:** The documentation and installation instructions below apply to the legacy Rasa Open Source framework. For the latest experience, [read the docs](https://rasa.com/docs).
 
 Rasa is an open source machine learning framework for automating text and voice-based conversations. With Rasa, you can build contextual assistants on:
 
@@ -94,7 +80,7 @@ Rasa helps you build contextual assistants that can handle layered conversations
 - 🤓 [Read the docs](https://rasa.com/docs/rasa/)
 - 😁 [Install Rasa](https://rasa.com/docs/rasa/installation/environment-set-up)
 - 🚀 [Learn all about Conversational AI](https://learning.rasa.com/)
-- 🏢 [Explore the enterprise platform](https://rasa.com/product/rasa-platform/)
+- 🏢 [Explore the enterprise platform](https://rasa.com/platform)
 
 ## Development Internals & Contributing
 
@@ -131,4 +117,4 @@ For full details on our release cadence and maintenance policy, visit our [Produ
 
 ## License
 
-Licensed under the Apache License, Version 2.0. Copyright 2022 Rasa Technologies GmbH. [Copy of the license](https://www.google.com/search?q=LICENSE.txt).
+Licensed under the Apache License, Version 2.0. Copyright 2022 Rasa Technologies GmbH. [Copy of the license](LICENSE.txt).
