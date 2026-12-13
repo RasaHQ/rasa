@@ -6,7 +6,7 @@
 [![Get a free Developer Edition license](https://img.shields.io/badge/Developer_Edition-Free_license-F2C6C2)](https://rasa.community/license/?utm_source=github&utm_medium=readme&utm_campaign=rasa-oss)
 [![Join our Discord](https://img.shields.io/badge/Discord-Join_us-5865F2?logo=discord&logoColor=white)](https://rasa.community/join/?utm_source=github&utm_medium=readme&utm_campaign=rasa-oss)
 [![r/rasa_agents on Reddit](https://img.shields.io/badge/Reddit-r%2Frasa__agents-FF4500?logo=reddit&logoColor=white)](https://www.reddit.com/r/rasa_agents/)
-[![Follow Rasa on LinkedIn](https://img.shields.io/badge/LinkedIn-Follow_Rasa-0A66C2?logo=linkedin&logoColor=white)](https://www.linkedin.com/company/rasa./)
+[![Follow Rasa on LinkedIn](https://img.shields.io/badge/LinkedIn-Follow_Rasa-0A66C2?logo=linkedin&logoColor=white)](https://www.linkedin.com/company/rasa/)
 [![PyPI version](https://badge.fury.io/py/rasa.svg)](https://badge.fury.io/py/rasa)
 [![Supported Python Versions](https://img.shields.io/pypi/pyversions/rasa.svg)](https://pypi.python.org/pypi/rasa)
 [![Build Status](https://github.com/RasaHQ/rasa/workflows/Continuous%20Integration/badge.svg)](https://github.com/RasaHQ/rasa/actions)
@@ -36,7 +36,7 @@ The Rasa platform is where teams build, test and run conversational AI agents fo
 * **Voice and chat:** You can run voice and chat separately, or combined. Reuse and adapt the same skills across channels.
 * **Built for the whole AI Product team:** engineers work in code and in their IDE of choice, while product, design and QA build new user journeys, review conversations, run simulations and evaluations in Rasa Studio, the low-code UI. Agents are versioned in git like the rest of your code.
 
-👉 **[Get a free Developer Edition license](https://rasa.community/license/?utm_source=github&utm_medium=readme&utm_campaign=rasa-oss)** and **[follow the quickstart](https://rasa.community/quickstart/?utm_source=github&utm_medium=readme&utm_campaign=rasa-oss)**.
+👉 **[Get a free Developer Edition license](https://rasa.community/license/?utm_source=github&utm_medium=readme&utm_campaign=rasa-oss)** and **[follow the getting started guide](https://rasa.com/docs/mantle/getting-started)**.
 
 ---
 
@@ -48,7 +48,7 @@ Got a weird edge case, a cool build, or a hot take on agent architecture? Bring 
 |---|---|---|
 | 💬 | **[Discord](https://rasa.community/join/?utm_source=github&utm_medium=readme&utm_campaign=rasa-oss)** | Live help, office hours with the Rasa team, and builders swapping notes in real time |
 | 🧵 | **[r/rasa_agents](https://www.reddit.com/r/rasa_agents/)** | Questions, show-and-tell, and threads you can search later |
-| 💼 | **[LinkedIn](https://www.linkedin.com/company/rasa./)** | Launches, events, and what's next for the platform |
+| 💼 | **[LinkedIn](https://www.linkedin.com/company/rasa/)** | Launches, events, and what's next for the platform |
 
 📚 You can also check out tutorials in the [Library](https://rasa.community/library/?utm_source=github&utm_medium=readme&utm_campaign=rasa-oss) and see what people are shipping in the [Showcase](https://rasa.community/showcase/?utm_source=github&utm_medium=readme&utm_campaign=rasa-oss).
 
@@ -59,7 +59,7 @@ Got a weird edge case, a cool build, or a hot take on agent architecture? Bring 
 
 # Rasa Open Source (Legacy)
 
-> **Note:** The documentation and installation instructions below apply to the the legacy Rasa Open Source framework. For the latest experience, [read the docs](https://rasa.com/docs).
+> **Note:** The documentation and installation instructions below apply to the legacy Rasa Open Source framework. For the latest experience, [read the docs](https://rasa.com/docs).
 
 Rasa is an open source machine learning framework for automating text and voice-based conversations. With Rasa, you can build contextual assistants on:
 
@@ -80,7 +80,7 @@ Rasa helps you build contextual assistants that can handle layered conversations
 - 🤓 [Read the docs](https://rasa.com/docs/rasa/)
 - 😁 [Install Rasa](https://rasa.com/docs/rasa/installation/environment-set-up)
 - 🚀 [Learn all about Conversational AI](https://learning.rasa.com/)
-- 🏢 [Explore the enterprise platform](https://rasa.com/product/rasa-platform/)
+- 🏢 [Explore the enterprise platform](https://rasa.com/platform)
 
 ## Development Internals & Contributing
 
@@ -117,4 +117,4 @@ For full details on our release cadence and maintenance policy, visit our [Produ
 
 ## License
 
-Licensed under the Apache License, Version 2.0. Copyright 2022 Rasa Technologies GmbH. [Copy of the license](https://www.google.com/search?q=LICENSE.txt).
+Licensed under the Apache License, Version 2.0. Copyright 2022 Rasa Technologies GmbH. [Copy of the license](LICENSE.txt).
