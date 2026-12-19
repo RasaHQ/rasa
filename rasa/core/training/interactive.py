@@ -1657,11 +1657,13 @@ def start_visualization(image_path: Text, port: int) -> None:
 def run_interactive_learning(
     file_importer: TrainingDataImporter,
     skip_visualization: bool = False,
-    conversation_id: Text = uuid.uuid4().hex,
+    conversation_id: Optional[Text] = None,
     server_args: Dict[Text, Any] = None,
 ) -> None:
     """Start the interactive learning with the model of the agent."""
     global SAVE_IN_E2E
+    if conversation_id is None:
+        conversation_id = uuid.uuid4().hex
     server_args = server_args or {}
 
     if server_args.get("nlu_data"):
