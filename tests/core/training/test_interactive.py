@@ -908,3 +908,26 @@ def test_no_chat_history_overflow() -> None:
     ]
 
     rasa.core.training.interactive._chat_history_table(events)
+
+
+def test_interactive_learning_conversation_ids(monkeypatch: MonkeyPatch) -> None:
+    serve = Mock()
+    monkeypatch.setattr(interactive, "_serve_application", serve)
+    monkeypatch.setattr(interactive.run, "configure_app", Mock())
+    monkeypatch.setattr(interactive.AvailableEndpoints, "read_endpoints", Mock())
+    monkeypatch.setattr(
+        interactive.telemetry, "track_interactive_learning_start", Mock()
+    )
+    monkeypatch.setattr(interactive, "SAVE_IN_E2E", False)
+
+    def start(**kwargs):
+        interactive.run_interactive_learning(
+            Mock(), skip_visualization=True, server_args={"e2e": False}, **kwargs
+        )
+        return serve.call_args[0][3]
+
+    first = start()
+    second = start()
+    assert first and second and first != second
+    assert start(conversation_id="custom") == "custom"
+    assert start(conversation_id="") == ""
